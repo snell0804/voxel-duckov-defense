@@ -109,6 +109,7 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script src="index.js"></script>
 		<script>
 const _fetch = window.fetch.bind(window);
 window.fetch = async (input, init) => {
@@ -117,13 +118,10 @@ window.fetch = async (input, init) => {
     const r = await _fetch(url + '.gz', init);
     return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), {headers: {'Content-Type': 'application/wasm'}});
   }
-  if (url.endsWith('index.pck')) return _fetch(url + '?v=8', init);
+  if (url.endsWith('index.pck')) return _fetch(url + '?v=9', init);
   return _fetch(input, init);
 };
-</script>
-<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6876432,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7187356,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
